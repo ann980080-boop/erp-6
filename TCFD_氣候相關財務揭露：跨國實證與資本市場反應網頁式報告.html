@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>氣候相關財務揭露（TCFD）對企業績效與資金成本之影響｜中央大學 115-1 ERP 財務會計模組期刊預報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --secondary-tint: #e4eef1;
+      --positive-tint: #e3efe9;
+      --error-tint: #f9e6e4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.4rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.5;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 66ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Header / Masthead Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .team-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+    .team-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .team-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .team-val {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* Headline KPI Grid */
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .figure-card-accent {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value.is-positive { color: var(--positive); }
+    .figure-value.is-warning { color: var(--tertiary); }
+    .figure-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Quick Section Anchor Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Buttons & Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface-variant);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+    .tag-secondary {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Literature Grid */
+    .lit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lit-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .lit-card.is-hidden {
+      display: none;
+    }
+    .lit-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .lit-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+    .meta-pair dt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .meta-pair dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    details.method-drawer {
+      margin-top: auto;
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    details.method-drawer summary {
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.method-drawer summary::-webkit-details-marker { display: none; }
+    details.method-drawer[open] summary { margin-bottom: var(--space-xs); }
+    .drawer-body {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Two-column Analytical Layouts (Asymmetric) */
+    .split-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-feature-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-header {
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 330px;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Aside / Mechanism Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .aside-box h4 {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .pathway-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pathway-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .pathway-item-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Timeline / Stepper for J-Curve Mechanism */
+    .stepper-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .step-box {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-box.is-selected {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+    .step-detail-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    /* Cross-Country Interactive Comparator */
+    .country-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .country-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .country-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .country-btn:hover {
+      background: var(--surface-container);
+    }
+    .country-btn.is-active {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .country-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .country-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Container-queried card wrapper */
+    .card-wrapper { container-type: inline-size; }
+    .erp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 780px) {
+      .erp-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Q&A interactive block */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .qa-btn-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .qa-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .qa-btn:hover { background: var(--surface-container); }
+    .qa-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .footer-sources {
+      text-align: right;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-feature,
+      .split-feature-reverse,
+      .country-panel-grid,
+      .qa-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .erp-grid,
+      .step-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-stack {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lit-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chart-wrap {
+        min-height: 280px;
+        height: 290px;
+      }
+      .footer-sources {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">JOURNAL BRIEFING</span>
+          <span class="dossier-meta">NCU 115-1｜ERP 財務會計模組課程期刊提報預報</span>
+        </div>
+        <span class="dossier-meta">GROUP 06 · 5 EMPIRICAL STUDIES SYNTHESIS</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">氣候相關財務揭露（TCFD）如何重塑企業獲利、估值與資金成本？</h1>
+          <p class="standfirst">
+            從內部營運效率到跨國資本市場定價：綜合英國、日本與紐西蘭五篇實證研究，檢視強制監管、揭露品質與減碳承諾的真實財務傳導機制。
+          </p>
+          <p class="prose">
+            過去關於 ESG 揭露與企業績效的討論常因「漂綠（Greenwashing）」與動機分歧而呈現分歧結論。本預報整合兩篇核心文獻與三篇補充實證，分別從<strong>會計獲利指標（ROA、ROE）</strong>、<strong>市場評價（Tobin's Q）</strong>及<strong>資金成本（CoE、CoD、WACC）</strong>切入，揭示標準化 TCFD 揭露如何超越表面合規，並比較「全面強制」與「不遵守就解釋」兩類監管架構在跨國資本市場上的成效差異。
+          </p>
+
+          <div class="team-strip" aria-label="簡報團隊與課程資訊">
+            <div class="team-item">
+              <span class="team-label">課程名稱</span>
+              <span class="team-val">國立中央大學 115-1 ERP 財務會計模組</span>
+            </div>
+            <div class="team-item">
+              <span class="team-label">提報組別</span>
+              <span class="team-val">第 6 組</span>
+            </div>
+            <div class="team-item">
+              <span class="team-label">組員名單</span>
+              <span class="team-val">莊允安 · 羅加巽 · 翁翊庭 · 孫翊馨</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="kpi-stack" aria-label="五篇文獻關鍵實證數據摘要">
+          <div class="figure-card figure-card-accent">
+            <div class="figure-kicker">核心文獻 1｜英國非金融業 DiD</div>
+            <div class="figure-value is-positive">+8.090*</div>
+            <p class="figure-caption">強制 TCFD 對 <strong>ROE</strong> 的因果提升係數（ROA 亦達 +1.098），高能源密集產業 ROE 增幅更達 +14.324*。</p>
+          </div>
+          <div class="figure-card figure-card-accent">
+            <div class="figure-kicker">核心文獻 2｜日本 2,142 家上市企業</div>
+            <div class="figure-value is-positive">−0.43***</div>
+            <p class="figure-caption">TCFD 揭露（落後一期）顯著降低<strong>股權資金成本 CoE</strong>，並使整體 WACC 下降 −0.21***。</p>
+          </div>
+          <div class="figure-card">
+            <div class="figure-kicker">核心文獻 2｜債權人風險定價</div>
+            <div class="figure-value is-warning">+0.18***</div>
+            <p class="figure-caption">負債資金成本 <strong>CoD</strong>（落後一期）反而與揭露呈正相關，凸顯股債雙市場對氣候資訊的差異反應。</p>
+          </div>
+          <div class="figure-card">
+            <div class="figure-kicker">補充文獻 2｜紐・英・日跨國比較</div>
+            <div class="figure-value">Full &gt; C/E</div>
+            <p class="figure-caption"><strong>全面強制合規</strong>一致降低 CoE 並惠及未受監管企業；「不遵守就解釋」則無顯著效果。</p>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="toc-strip" aria-label="報告章節導覽">
+        <a class="toc-link" href="#sec-matrix"><span class="index-num">01</span> 五篇文獻架構總覽</a>
+        <a class="toc-link" href="#sec-performance"><span class="index-num">02</span> 企業獲利與動態機制</a>
+        <a class="toc-link" href="#sec-capital"><span class="index-num">03</span> 資金成本與股債分歧</a>
+        <a class="toc-link" href="#sec-crosscountry"><span class="index-num">04</span> 跨國監管比較</a>
+        <a class="toc-link" href="#sec-erp"><span class="index-num">05</span> ERP 連結與提報 Q&amp;A</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: FIVE-PAPER SYNTHESIS MATRIX -->
+    <section id="sec-matrix" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01｜LITERATURE MATRIX</span>
+          <span class="dossier-meta">CORE &amp; SUPPLEMENTARY STUDIES · SAMPLE &amp; IDENTIFICATION</span>
+        </div>
+        <span class="dossier-meta">N = 5 PAPERS</span>
+      </div>
+
+      <h2 class="section-heading">五篇文獻構成從「內部財務績效」到「跨國市場定價」的完整證據鏈</h2>
+      <p class="prose">
+        五篇研究分別從單一國家因果檢驗、資金成本分拆、揭露文字品質區分、跨國制度比較與揭露動機出發。透過下方篩選器，可依研究主題檢視各篇的樣本規模、計量方法與關鍵發現。
+      </p>
+
+      <div class="control-row" role="group" aria-label="依研究構面篩選文獻">
+        <button type="button" class="btn is-active" onclick="filterPapers('all', this)">全部文獻（5 篇）</button>
+        <button type="button" class="btn" onclick="filterPapers('performance', this)">獲利與企業價值（文獻 1、補充 1、3）</button>
+        <button type="button" class="btn" onclick="filterPapers('cost', this)">資金成本結構（文獻 2、補充 1、2）</button>
+        <button type="button" class="btn" onclick="filterPapers('regime', this)">法規與動機比較（文獻 1、補充 2、3）</button>
+      </div>
+
+      <div class="lit-grid" id="lit-grid">
+        <!-- Core 1 -->
+        <article class="lit-card" data-cats="performance regime">
+          <div class="lit-card-head">
+            <span class="index-num">CORE 01｜核心文獻 1</span>
+            <span class="tag tag-positive">因果檢驗 · DiD</span>
+          </div>
+          <h3 class="card-heading">英國強制性 TCFD 法規對非金融企業財務績效之影響</h3>
+          <p class="drawer-body">
+            聚焦直接面臨營運與供應鏈氣候風險的非金融企業，證實強制揭露能透過內部效率與市場訊號雙重途徑顯著提升 ROA 與 ROE。
+          </p>
+          <dl class="lit-meta-grid">
+            <div class="meta-pair"><dt>樣本範圍</dt><dd>英國非金融企業（上市與未上市）</dd></div>
+            <div class="meta-pair"><dt>計量方法</dt><dd>DiD + 企業/年份固定效果</dd></div>
+            <div class="meta-pair"><dt>核心指標</dt><dd>ROA (+1.098) / ROE (+8.090*)</dd></div>
+            <div class="meta-pair"><dt>關鍵調節</dt><dd>企業規模、能源密集度</dd></div>
+          </dl>
+          <details class="method-drawer">
+            <summary>檢視理論機制與異質性細節</summary>
+            <p class="drawer-body">
+              依據訊號理論、資源基礎觀點（RBV）與動態能力理論。機制分析發現遵循 TCFD 初期會使「資產使用效率」與「勞動成本效率」暫時下降，反映企業將資本與人力配置於長期永續能力建置；上市企業獲得「可信度訊號溢價」，未上市企業則透過法規建立「內部紀律與治理結構」。
+            </p>
+          </details>
+        </article>
+
+        <!-- Core 2 -->
+        <article class="lit-card" data-cats="cost">
+          <div class="lit-card-head">
+            <span class="index-num">CORE 02｜核心文獻 2</span>
+            <span class="tag tag-secondary">Wang et al. (2024)</span>
+          </div>
+          <h3 class="card-heading">企業氣候變遷緩解行動如何影響資金成本：日本實證</h3>
+          <p class="drawer-body">
+            將緩解行動拆解為「碳排密集度」、「TCFD 揭露」與「企業承諾」，並首度同步檢驗日本企業的股權、負債與加權平均資金成本。
+          </p>
+          <dl class="lit-meta-grid">
+            <div class="meta-pair"><dt>樣本範圍</dt><dd>2,142 家日本上市非金融企業 (2017–2021)</dd></div>
+            <div class="meta-pair"><dt>觀測值</dt><dd>10,710 筆（延遲模型 8,568 筆）</dd></div>
+            <div class="meta-pair"><dt>CoE / WACC</dt><dd>顯著下降（lag: −0.43*** / −0.21***）</dd></div>
+            <div class="meta-pair"><dt>CoD 表現</dt><dd>顯著上升（+0.10*** / lag +0.18***）</dd></div>
+          </dl>
+          <details class="method-drawer">
+            <summary>檢視調節效應與 SASB 重大性發現</summary>
+            <p class="drawer-body">
+              高碳排密集度會同時推升 CoE、CoD 與 WACC；但導入 TCFD 揭露（INTENSITY × DISCLOSURE）能有效緩解高碳排造成的 CoE 上升風險。純內部減碳承諾（COMMITMENT）無法單獨降低資金成本，且 SASB 認定具氣候財務重大性之產業對減碳行動的資金成本反應更顯著。
+            </p>
+          </details>
+        </article>
+
+        <!-- Supp 1 -->
+        <article class="lit-card" data-cats="performance cost">
+          <div class="lit-card-head">
+            <span class="index-num">SUPP 01｜補充文獻 1</span>
+            <span class="tag">Keeley et al. (2026)</span>
+          </div>
+          <h3 class="card-heading">定量揭露 vs. 定性揭露：日本 Prime 市場多期 DiD 研究</h3>
+          <p class="drawer-body">
+            手工整理有價證券報告書內文，證實投資人顯著獎勵具體可驗證的「定量」數據，而僅有「定性」文字敘述對財務績效影響微弱。
+          </p>
+          <dl class="lit-meta-grid">
+            <div class="meta-pair"><dt>樣本範圍</dt><dd>約 1,700 家 TSE Prime 上市企業 (2019–2023)</dd></div>
+            <div class="meta-pair"><dt>計量方法</dt><dd>多期雙重差分法（MP-DID）</dd></div>
+            <div class="meta-pair"><dt>定量效益</dt><dd>提高 ROA 與 Tobin's Q、降低 CoE</dd></div>
+            <div class="meta-pair"><dt>Scope 3</dt><dd>初期降獲利、長期推升估值與降 WACC</dd></div>
+          </dl>
+          <details class="method-drawer">
+            <summary>檢視定量指標與 Scope 3 動態路徑</summary>
+            <p class="drawer-body">
+              研究依 TCFD 四支柱區分敘述性揭露（治理、策略、風險管理）與定量指標（Scope 1/2/3 排放量、排放強度、量化減碳進度）。在 SASB 氣候重大性產業中，揭露 Scope 3 排放量初期雖伴隨較低獲利（投入盤查與供應鏈管理），最終仍轉化為更高市場估值與更低 WACC。
+            </p>
+          </details>
+        </article>
+
+        <!-- Supp 2 -->
+        <article class="lit-card" data-cats="cost regime">
+          <div class="lit-card-head">
+            <span class="index-num">SUPP 02｜補充文獻 2</span>
+            <span class="tag tag-secondary">Nguyen &amp; Truong</span>
+          </div>
+          <h3 class="card-heading">強制氣候揭露法規與股權資金成本：紐、英、日跨國證據</h3>
+          <p class="drawer-body">
+            同時採用企業層級與投資組合層級隱含 CoE 模型，比較「不遵守就解釋」與「全面強制合規」在不同資本市場整合度下的表現。
+          </p>
+          <dl class="lit-meta-grid">
+            <div class="meta-pair"><dt>比較國家</dt><dd>紐西蘭 (NZ)、英國 (UK)、日本 (JP)</dd></div>
+            <div class="meta-pair"><dt>CoE 模型</dt><dd>GLS、CT、MPEG、Gordon 與 ES 組合法</dd></div>
+            <div class="meta-pair"><dt>法規機制</dt><dd>全面強制顯著降 CoE；C/E 無顯著效應</dd></div>
+            <div class="meta-pair"><dt>市場效果</dt><dd>存在外溢效應；低整合市場降幅較大</dd></div>
+          </dl>
+          <details class="method-drawer">
+            <summary>檢視外溢效應與市場整合度解釋</summary>
+            <p class="drawer-body">
+              全面強制規範不僅降低受監管企業的 CoE，也透過改善整體市場資訊環境與標竿壓力，使未受監管的企業同樣降低 CoE（英國降幅更大、紐西蘭發生更早）。此外，整合度較低的紐西蘭市場受法規衝擊的 CoE 降幅大於高度整合的英國與日本（因跨國市場投資人具全球替代標的與分散效果）。
+            </p>
+          </details>
+        </article>
+
+        <!-- Supp 3 -->
+        <article class="lit-card" data-cats="performance regime">
+          <div class="lit-card-head">
+            <span class="index-num">SUPP 03｜補充文獻 3</span>
+            <span class="tag tag-positive">Probit + PSM</span>
+          </div>
+          <h3 class="card-heading">非金融企業支持 TCFD 的決定因素與企業價值影響</h3>
+          <p class="drawer-body">
+            檢驗日本企業公開宣告支持 TCFD 的前因與後果，反駁「漂綠假說」，證實支持背書能顯著提高企業市場價值（Tobin's Q）。
+          </p>
+          <dl class="lit-meta-grid">
+            <div class="meta-pair"><dt>樣本範圍</dt><dd>日本非金融上市企業 (6,292 筆觀測)</dd></div>
+            <div class="meta-pair"><dt>計量方法</dt><dd>Probit、OLS、Heckman 與 PSM 配對</dd></div>
+            <div class="meta-pair"><dt>支持誘因</dt><dd>規模大、高環境負荷、佳績效、高獨董</dd></div>
+            <div class="meta-pair"><dt>價值結果</dt><dd>Tobin's Q 顯著高於非支持企業 (p&lt;0.001)</dd></div>
+          </dl>
+          <details class="method-drawer">
+            <summary>檢視股權結構與產業支持率差異</summary>
+            <p class="drawer-body">
+              截至 2021 年 7 月，日本佔全球 2,301 家支持機構中的 436 家（約 19%），居全球第一。實證顯示「穩定股東比例較低」且「外部董事比例較高」的企業更傾向支持 TCFD，代表公司治理越透明、外部監督越強，越不會流於漂綠，並能透過修正未來現金流預期推升企業價值。
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PROFITABILITY & DYNAMIC MECHANISM -->
+    <section id="sec-performance" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02｜PROFITABILITY &amp; MECHANISM</span>
+          <span class="dossier-meta">CORE 01 · SUPP 01 · SUPP 03</span>
+        </div>
+        <span class="dossier-meta">ROA · ROE · TOBIN'S Q</span>
+      </div>
+
+      <h2 class="section-heading">為何 ROE 增幅遠超 ROA？揭露同時驅動「內部效率」與「市場評價」雙通道</h2>
+      <p class="prose">
+        核心文獻 1 針對英國非金融企業的 DiD 分析顯示，強制 TCFD 不僅改善營業端資產獲利（ROA 係數 <strong>+1.098</strong>），更使股東權益報酬率產生高達 <strong>+8.090*</strong> 的躍升。更重要的是，這種獲利紅利在不同能源密集度產業之間呈現明顯的分工通道：低至中能源密集企業主要從內部流程改善獲益（ROA），而高能源密集企業則獲得劇烈的資本市場信心重估（ROE 達 <strong>+14.324*</strong>）。
+      </p>
+
+      <div class="split-feature">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">英國強制 TCFD 政策對非金融企業獲利指標之 DiD 因果效應</h3>
+            <p class="chart-subtitle">UNIT: REGRESSION COEFFICIENT (TCFD × TREATED FIRMS) · FULL CONTROL SPECIFICATION (TABLE 3 &amp; TABLE 4)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-uk-profit" aria-label="英國強制 TCFD 對 ROA 與 ROE 影響之柱狀圖"></canvas>
+          </div>
+          <div class="chart-source">
+            資料來源：核心文獻 1（英國非金融企業面板迴歸分析，含企業與年份固定效果；* 表達統計顯著水準）。
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <h4>兩條價值傳導通道的差異化運作</h4>
+          <ul class="pathway-list">
+            <li class="pathway-item">
+              <div class="pathway-item-title">
+                <span>通道 A｜內部營運效率與動態能力</span>
+                <span class="tag tag-secondary">主導 ROA (+1.098)</span>
+              </div>
+              <p class="drawer-body">
+                低至中能源密集產業與未上市企業，透過 TCFD 強制檢視供應鏈與風險，建立正式的治理與成本監控流程，將外部法遵內化為組織的<strong>動態能力（Dynamic Capabilities）</strong>。
+              </p>
+            </li>
+            <li class="pathway-item">
+              <div class="pathway-item-title">
+                <span>通道 B｜市場訊號與風險溢價重估</span>
+                <span class="tag">高耗能 ROE (+14.324*)</span>
+              </div>
+              <p class="drawer-body">
+                高能源密集企業面臨高度氣候轉型風險。依據<strong>訊號理論（Signalling Theory）</strong>，可信的 TCFD 揭露向投資人傳遞「具備轉型準備」的訊號，大幅緩解資訊不對稱並降低股權風險要求，使 ROE 增幅（14.324*）為非能源密集產業（6.116*）的兩倍以上。
+              </p>
+            </li>
+            <li class="pathway-item">
+              <div class="pathway-item-title">
+                <span>定量數據 vs. 定性敘述（補充文獻 1）</span>
+                <span class="tag tag-positive">投資人驗證偏好</span>
+              </div>
+              <p class="drawer-body">
+                日本 TSE Prime 市場 MP-DID 檢驗證實，僅撰寫定性治理描述對財務指標幫助有限；唯有揭露<strong>具體可驗證的定量碳排與目標數據</strong>，才能顯著提升 ROA、Tobin's Q 並壓低 CoE。
+              </p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Interactive J-Curve / Resource Reallocation Stepper -->
+      <div class="stepper-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-left">
+            <span class="index-num">MECHANISM TIMELINE</span>
+            <span class="dossier-meta">互動式轉型時間軸：點擊階段檢視短期效率下滑與長期回報之轉折</span>
+          </div>
+        </div>
+        <h3 class="card-heading">為何導入 TCFD 初期會看到「資產與勞動效率下降」？</h3>
+        <p class="drawer-body">綜合核心文獻 1 的機制檢驗與補充文獻 1 的 Scope 3 動態分析，管理階層不應將初期效率指標下滑誤判為績效惡化，而應視為長期能力建置的投資週期。</p>
+
+        <div class="step-grid" role="tablist" aria-label="TCFD 轉型三階段">
+          <button type="button" class="step-box is-selected" role="tab" aria-selected="true" onclick="selectStage(0, this)">
+            <div class="figure-kicker">STAGE 01｜合規與盤查投入期</div>
+            <div style="font-weight: 700; margin-bottom: 4px;">初期資源重配置與效率暫降</div>
+            <div class="drawer-body">資產使用效率、勞動成本效率及 Scope 3 初期獲利率下滑</div>
+          </button>
+          <button type="button" class="step-box" role="tab" aria-selected="false" onclick="selectStage(1, this)">
+            <div class="figure-kicker">STAGE 02｜系統與定量驗證期</div>
+            <div style="font-weight: 700; margin-bottom: 4px;">建立可信量化指標與治理</div>
+            <div class="drawer-body">從定性敘述升級為 Scope 1/2/3 數據與情境分析</div>
+          </button>
+          <button type="button" class="step-box" role="tab" aria-selected="false" onclick="selectStage(2, this)">
+            <div class="figure-kicker">STAGE 03｜能力兌現與重估期</div>
+            <div style="font-weight: 700; margin-bottom: 4px;">獲利提升與資金成本下降</div>
+            <div class="drawer-body">ROA / ROE / Tobin's Q 上升，CoE 與 WACC 下降</div>
+          </button>
+        </div>
+
+        <div class="step-detail-panel" id="stage-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COST OF CAPITAL & EQUITY-DEBT DIVERGENCE -->
+    <section id="sec-capital" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03｜COST OF CAPITAL &amp; ADOPTION</span>
+          <span class="dossier-meta">CORE 02 (WANG ET AL., 2024) · SUPP 03</span>
+        </div>
+        <span class="dossier-meta">COE · COD · WACC · SECTOR BREAKDOWN</span>
+      </div>
+
+      <h2 class="section-heading">股權降溫、債權加壓？日本 2,142 家企業揭示氣候揭露下的「股債市場分歧」</h2>
+      <p class="prose">
+        核心文獻 2（Wang et al., 2024）檢驗 2017–2021 年日本上市非金融企業，發現高碳排密集度會全面推升企業的 CoE、CoD 與 WACC。當企業採行 TCFD 揭露時，雖然整體 <strong>WACC（−0.21***）</strong> 與 <strong>CoE（−0.43***）</strong> 在落後一期均顯著下降，但 <strong>負債資金成本 CoD（+0.18***）</strong> 卻呈顯著正相關；同時，僅依靠沒有外部市場揭露支撐的「內部承諾（COMMITMENT）」，並不足以打動資本市場。
+      </p>
+
+      <div class="split-feature-reverse">
+        <aside class="aside-box">
+          <h4>如何解讀三大實證關鍵？</h4>
+          <div class="control-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" id="btn-lag" onclick="setCapHorizon('lag', this)">落後一期效果 (t−1)</button>
+            <button type="button" class="btn" id="btn-curr" onclick="setCapHorizon('curr', this)">當期效果 (t)</button>
+          </div>
+          <div id="cap-interpretation" class="pathway-list">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">TCFD 氣候資訊揭露對股權、負債與加權平均資金成本之影響</h3>
+            <p class="chart-subtitle" id="cap-chart-sub">TABLE 5 REGRESSION COEFFICIENTS · 2,142 JAPANESE FIRMS (DISCLOSURE_LAG)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-jp-coc" aria-label="日本企業 TCFD 揭露對 CoE、CoD 與 WACC 之係數圖表"></canvas>
+          </div>
+          <div class="chart-source">
+            資料來源：核心文獻 2（Wang et al., 2024, Table 5，控制 ROA、規模、淨值市價比、槓桿及年份與產業固定效果）。
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector distribution from Supp 3 -->
+      <div class="split-feature" style="margin-top: var(--space-lg);">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">日本非金融各產業 TCFD 支持率：高環境負荷產業領先採用</h3>
+            <p class="chart-subtitle">UNIT: SHARE OF SUPPORTING FIRMS (%) · TSE 33 INDUSTRY CLASSIFICATION (TABLE 5, SUPP 03)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-sector-tcfd" aria-label="日本各產業 TCFD 支持比例橫向長條圖"></canvas>
+          </div>
+          <div class="chart-source">
+            資料來源：補充文獻 3（Table 5，截至 2021 年 7 月統計；整體產業平均支持率為 3.2%）。
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <h4>為什麼不是「漂綠」？五大決定因素檢驗</h4>
+          <p class="drawer-body" style="margin-bottom: var(--space-md);">
+            補充文獻 3 透過 Probit 模型檢驗日本非金融企業宣布支持 TCFD 的前因，發現會計與公司治理特徵具有高度解釋力，並透過 Heckman 兩階段模型與傾向分數配對（PSM）確認支持後企業的 <strong>Tobin's Q 顯著更高（p &lt; 0.001）</strong>：
+          </p>
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>決定變數</th>
+                  <th>方向 / 顯著性</th>
+                  <th>經濟意涵</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>企業規模（Size）</td>
+                  <td class="num-cell" style="color: var(--positive);">+ (p &lt; 0.001)</td>
+                  <td>大型企業資源充裕且受外部高度檢視</td>
+                </tr>
+                <tr>
+                  <td>環境敏感產業</td>
+                  <td class="num-cell" style="color: var(--positive);">+ (p &lt; 0.001)</td>
+                  <td>高排碳產業透過揭露建立經營正當性</td>
+                </tr>
+                <tr>
+                  <td>MSCI 環境績效分數</td>
+                  <td class="num-cell" style="color: var(--positive);">+ (p &lt; 0.001)</td>
+                  <td>環境績效佳者主動發送訊號區隔劣質者</td>
+                </tr>
+                <tr>
+                  <td>外部董事比例</td>
+                  <td class="num-cell" style="color: var(--positive);">+ (p = 0.008)</td>
+                  <td>獨立董事監督促進資訊透明度</td>
+                </tr>
+                <tr>
+                  <td>穩定股東持股比例</td>
+                  <td class="num-cell" style="color: var(--error);">− (顯著負向)</td>
+                  <td>交叉持股少、更依賴公開市場融資者動機較強</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CROSS-COUNTRY REGULATORY COMPARISON -->
+    <section id="sec-crosscountry" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04｜CROSS-COUNTRY REGIMES</span>
+          <span class="dossier-meta">SUPPLEMENTARY STUDY 02 · NZ · UK · JAPAN</span>
+        </div>
+        <span class="dossier-meta">FULL COMPLIANCE VS. COMPLY-OR-EXPLAIN</span>
+      </div>
+
+      <h2 class="section-heading">監管設計決定市場回報：「全面強制」壓低資金成本，「不遵守就解釋」幾近無效</h2>
+      <p class="prose">
+        補充文獻 2（Nguyen &amp; Truong）首度跨越法制背景與資本市場整合度，比較紐西蘭、英國與日本三國的 TCFD 法規對企業股權資金成本（CoE）的影響。研究揭示了對政策制定者至關重要的兩大鐵律：第一，<strong>缺乏政府強制力的「不遵守就解釋（Comply-or-Explain）」在英國與日本皆未顯著降低 CoE</strong>；第二，一旦啟動<strong>「全面強制合規（Full Compliance）」</strong>，不僅受監管企業 CoE 一致下降，未受監管企業亦能坐享資訊外溢紅利。
+      </p>
+
+      <div class="country-panel-grid">
+        <div class="country-selector-list" role="tablist" aria-label="選擇比較國家">
+          <button type="button" class="country-btn is-active" role="tab" aria-selected="true" onclick="selectCountry('nz', this)">
+            <div class="country-btn-top">
+              <span class="country-name">紐西蘭（New Zealand）</span>
+              <span class="tag tag-positive">一步到位全面強制</span>
+            </div>
+            <span class="drawer-body">小型集中市場 · 全球資本整合度較低 · 降幅最大且外溢發生最早</span>
+          </button>
+
+          <button type="button" class="country-btn" role="tab" aria-selected="false" onclick="selectCountry('uk', this)">
+            <div class="country-btn-top">
+              <span class="country-name">英國（United Kingdom）</span>
+              <span class="tag tag-secondary">兩階段監管演進</span>
+            </div>
+            <span class="drawer-body">高度全球整合市場 · ESG 發展成熟 · 未受監管企業外溢降幅最顯著</span>
+          </button>
+
+          <button type="button" class="country-btn" role="tab" aria-selected="false" onclick="selectCountry('jp', this)">
+            <div class="country-btn-top">
+              <span class="country-name">日本（Japan）</span>
+              <span class="tag">全球最大 TCFD 支持國</span>
+            </div>
+            <span class="drawer-body">高度全球整合市場 · 兩階段法制推進 · 2023 年全面納入全市場上市公司</span>
+          </button>
+        </div>
+
+        <div class="figure-card" id="country-detail-card" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Synthesis Matrix Table across the 3 Countries -->
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>紐西蘭（NZ）</th>
+              <th>英國（UK）</th>
+              <th>日本（Japan）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>資本市場整合度與規模</strong></td>
+              <td>規模較小、集中度高、全球整合度較低</td>
+              <td>大型、高度全球整合、ESG 成熟市場</td>
+              <td>大型、高度全球整合、近年 ESG 意識快速崛起</td>
+            </tr>
+            <tr>
+              <td><strong>第一階段：不遵守就解釋</strong></td>
+              <td>無此階段（直接採強制立法）</td>
+              <td>FCA PS20/17（2020/12 核准，Premium 上市）→ <strong>CoE 無顯著降低</strong></td>
+              <td>TSE 公司治理守則修訂（2021/06，Prime 市場）→ <strong>CoE 無顯著降低</strong></td>
+            </tr>
+            <tr>
+              <td><strong>第二階段：全面強制合規</strong></td>
+              <td>2021/10 通過立法，約 200 家大型金融市場參與者（門檻 &gt;6,000 萬 NZD）</td>
+              <td>2022/01 國會通過公司策略報告法規，涵蓋特定上市與大型私人企業</td>
+              <td>2023/01 內閣府令修訂，涵蓋 Prime、Standard、Growth 全體上市公司</td>
+            </tr>
+            <tr>
+              <td><strong>對受監管企業 CoE 影響</strong></td>
+              <td><span class="tag tag-positive">顯著下降（幅度最大）</span></td>
+              <td><span class="tag tag-positive">顯著下降</span></td>
+              <td><span class="tag tag-positive">顯著下降</span></td>
+            </tr>
+            <tr>
+              <td><strong>對未受監管企業外溢效應</strong></td>
+              <td>外溢降幅較大，且<strong>發生時點較早</strong></td>
+              <td>外溢降幅<strong>顯著高於受監管企業</strong>（免直接合規成本）</td>
+              <td>具跨國一致之正向資本市場改善效應</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: ERP LINKAGE & FINAL PRESENTATION Q&A -->
+    <section id="sec-erp" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05｜ERP PRACTICE &amp; Q&amp;A</span>
+          <span class="dossier-meta">ERP FINANCIAL ACCOUNTING MODULE · GROUP 06 TAKEAWAYS</span>
+        </div>
+        <span class="dossier-meta">END-OF-PRESENTATION SHOWCASE</span>
+      </div>
+
+      <h2 class="section-heading">從期刊實證回到 ERP 財務會計模組：企業如何把碳揭露轉為資本優勢？</h2>
+      <p class="prose">
+        結合本學期 ERP 財務會計模組課程核心——交易過帳、總帳整合、資產管理與管理會計報表生成，這五篇 TCFD 文獻共同指出一個清晰的實務方向：<strong>未來的財務會計資訊系統必須能同步產出「可稽核的定量碳會計數據」</strong>，才能讓揭露從「合規費用」轉化為「降低 WACC 與提升 ROE 的策略資產」。
+      </p>
+
+      <div class="card-wrapper">
+        <div class="erp-grid">
+          <article class="figure-card">
+            <div class="figure-kicker">ERP 模組連結 01｜定量稽核軌跡</div>
+            <h3 class="card-heading">從總帳與物料模組直連 Scope 1/2/3</h3>
+            <p class="drawer-body">
+              補充文獻 1 證明只有<strong>定量揭露</strong>能帶來 ROA 與 CoE 的實質改善。透過 ERP 採購、能源帳單與成本中心數據，企業能產出可驗證的排放強度與 Scope 3 數據，避免淪為缺乏市場定價力的定性宣示。
+            </p>
+          </article>
+
+          <article class="figure-card">
+            <div class="figure-kicker">ERP 模組連結 02｜資產週轉與投資週期</div>
+            <h3 class="card-heading">正確解讀轉型期的資本支出與效率指標</h3>
+            <p class="drawer-body">
+              核心文獻 1 與補充文獻 1 皆發現初期資產使用效率與短期獲利會暫時下修。財會模組在編製管理報表與 KPI 評估時，應將綠色固定資產折舊與盤查成本區分為「動態能力投資」，避免短視裁撤永續預算。
+            </p>
+          </article>
+
+          <article class="figure-card">
+            <div class="figure-kicker">ERP 模組連結 03｜IFRS S2 接軌準備</div>
+            <h3 class="card-heading">搶先因應全面強制合規與債權人檢視</h3>
+            <p class="drawer-body">
+              補充文獻 2 顯示全球正從「不遵守就解釋」邁向整合 TCFD 的 <strong>IFRS S2 全面強制規範</strong>；而核心文獻 2 提醒負債成本（CoD）對高碳排與轉型風險高度敏感，提早建置財務整合揭露系統將掌握融資談判籌碼。
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Live Presentation Q&A Defense Card -->
+      <div class="stepper-card" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="index-num">PRESENTATION Q&amp;A PREP</span>
+            <span class="dossier-meta">期末提報答辯準備：點選問題查看五篇文獻實證回應</span>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-btn-list" role="tablist" aria-label="期末提報常見提問">
+            <button type="button" class="qa-btn is-active" role="tab" aria-selected="true" onclick="selectQA(0, this)">
+              Q1｜為何研究大多「排除金融業」，僅檢驗非金融企業？
+            </button>
+            <button type="button" class="qa-btn" role="tab" aria-selected="false" onclick="selectQA(1, this)">
+              Q2｜為何日本 TCFD 揭露會讓「股權成本 CoE 下降」，卻使「負債成本 CoD 上升」？
+            </button>
+            <button type="button" class="qa-btn" role="tab" aria-selected="false" onclick="selectQA(2, this)">
+              Q3｜為什麼台灣或亞洲企業不能只停留在「自願／不遵守就解釋」？
+            </button>
+          </div>
+          <div class="step-detail-panel" id="qa-answer-panel" style="margin-top: 0;" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>國立中央大學 115 學年度第 1 學期｜ERP 財務會計模組課程期刊提報預報</strong><br>
+        第 6 組：莊允安、羅加巽、翁翊庭、孫翊馨
+      </div>
+      <div class="footer-sources">
+        資料基礎：核心文獻 1（英國非金融業 TCFD 因果分析）、核心文獻 2（Wang et al., 2024）、<br>
+        補充文獻 1（Keeley et al., 2026）、補充文獻 2（Nguyen &amp; Truong）、補充文獻 3（日本 TCFD 支持與企業價值研究）
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Helper to read CSS custom properties from :root
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Data definitions using backticks to prevent quote escaping errors
+    const stageData = [
+      {
+        badge: `STAGE 01｜初期資源重配置（核心文獻 1 & 補充文獻 1）`,
+        title: `資產使用效率與勞動成本效率暫時下滑，屬於策略性投資而非經營惡化`,
+        body: `核心文獻 1 的機制分析發現，英國企業遵循 TCFD 法規初期，資產使用效率與勞動成本效率出現顯著下降；補充文獻 1 亦證實，在 SASB 認定具氣候重大性的產業中，企業剛開始盤查並揭露 Scope 3 供應鏈排放時，短期獲利率（ROA）呈現下降。這反映企業正在將資本與專業人才重新配置至風險分析、碳盤查系統與情境規劃等長期能力建置。`
+      },
+      {
+        badge: `STAGE 02｜揭露品質分化（補充文獻 1 & 補充文獻 3）`,
+        title: `從「文字敘述」轉向「可驗證定量指標」，排除漂綠疑慮`,
+        body: `補充文獻 1 以約 1,700 家日本 Prime 市場企業證實：若僅揭露治理、策略等「定性敘述」，市場反應相當微弱；唯有提供 Scope 1/2/3 排放量、排放強度與量化目標進度等「定量指標」，才能有效降低資訊不對稱。補充文獻 3 亦指出，企業支持 TCFD 與外部董事比例高、環境績效佳顯著相關，證明具實質治理支撐的揭露並非表面漂綠。`
+      },
+      {
+        badge: `STAGE 03｜財務與資本紅利兌現（核心文獻 1、2 & 補充文獻 1、3）`,
+        title: `動態能力形成並重塑市場預期，帶動獲利、估值與資金成本全面改善`,
+        body: `當揭露跨過磨合期後，英國非金融業實現 ROA (+1.098) 與 ROE (+8.090*) 的顯著躍升；日本企業則在揭露落後一期實現股權資金成本 CoE (−0.43***) 與 WACC (−0.21***) 的顯著下降，且支持 TCFD 企業的 Tobin's Q 顯著高於未支持者。對於高碳排與高能源密集產業，這套機制更是緩解氣候轉型風險溢價的關鍵防護罩。`
+      }
+    ];
+
+    const capData = {
+      lag: {
+        sub: `TABLE 5 REGRESSION COEFFICIENTS · 2,142 JAPANESE FIRMS (DISCLOSURE_LAG, T−1)`,
+        values: [-0.43, 0.18, -0.21],
+        cards: [
+          {
+            title: `股權資金成本 CoE：−0.43***（高度顯著下降）`,
+            tag: `訊號發酵效應`,
+            tagClass: `tag-positive`,
+            text: `相較於當期僅 −0.11（統計不顯著），落後一期係數擴大至 −0.43*** (t = −4.22)，顯示股票投資人需要時間吸收並驗證 TCFD 報告中的風險資訊，進而降低要求報酬率。`
+          },
+          {
+            title: `負債資金成本 CoD：+0.18***（顯著上升）`,
+            tag: `債股定價分歧`,
+            tagClass: `tag-error`,
+            text: `負債成本反而隨 TCFD 揭露上升（當期 +0.10***，落後一期 +0.18***）。可能原因包括揭露使潛在轉型支出與氣候風險透明化，以及研究期間（2017–2021）日本負利率政策壓抑了債市對 ESG 實踐的常態化定價反應。`
+          },
+          {
+            title: `加權平均資金成本 WACC：−0.21***（顯著下降）`,
+            tag: `整體融資優勢`,
+            tagClass: `tag-secondary`,
+            text: `儘管 CoD 上升，但因股權成本降幅更強且在資本結構中權重較高，企業整體 WACC 仍顯著下降（−0.21***, t = −3.18），驗證 TCFD 揭露具備淨財務效益。`
+          }
+        ]
+      },
+      curr: {
+        sub: `TABLE 5 REGRESSION COEFFICIENTS · 2,142 JAPANESE FIRMS (DISCLOSURE, T)`,
+        values: [-0.11, 0.10, -0.14],
+        cards: [
+          {
+            title: `股權資金成本 CoE：−0.11（統計尚不顯著）`,
+            tag: `當期 t = −1.27`,
+            tagClass: `tag`,
+            text: `在企業公開宣告支持或開始 TCFD 揭露的當年度，股權成本雖呈負向但未達統計顯著水準，顯示市場對新發布的氣候揭露存在資訊消化遞延（Information Lag）。`
+          },
+          {
+            title: `負債資金成本 CoD：+0.10***（當期即顯著上升）`,
+            tag: `當期 t = 2.61`,
+            tagClass: `tag-error`,
+            text: `債權機構與放款銀行對企業揭露氣候轉型成本與潛在風險的反應較為敏銳，在當期即反映出較謹慎的風險定價；且核心文獻 2 指出「僅有內部減碳承諾（COMMITMENT）」對 CoD 當期亦呈微幅正相關（+0.01*）。`
+          },
+          {
+            title: `加權平均資金成本 WACC：−0.14***（當期顯著下降）`,
+            tag: `當期 t = −2.58`,
+            tagClass: `tag-secondary`,
+            text: `整體資金成本在揭露當期已呈現統計顯著的下降趨勢（−0.14***），並在落後一期進一步擴大至 −0.21***，顯示資本市場整體肯定透明化揭露對降低風險溢價的長期價值。`
+          }
+        ]
+      }
+    };
+
+    const countryDetails = {
+      nz: {
+        pill: `NEW ZEALAND｜全球率先立法`,
+        title: `紐西蘭：低全球整合市場下，全面強制合規帶來最劇烈的 CoE 降幅`,
+        summary: `紐西蘭資本市場規模較小、集中度高且全球整合程度較低，因此省略「不遵守就解釋」過渡期，直接透過政府立法實施全面強制（Full Compliance）。`,
+        metrics: [
+          { label: `法規核准與機制`, val: `2021 年 10 月 27 日核准（僅全面強制）` },
+          { label: `涵蓋對象規模`, val: `約 200 家大型金融市場參與者（權益或債務 &gt; 6,000 萬 NZD）` },
+          { label: `受監管企業 CoE`, val: `顯著下降，且降幅大於英、日兩國` },
+          { label: `未受監管企業外溢`, val: `正向外溢效應發生時點早於英國與日本` }
+        ],
+        insight: `理論對照（Hail & Leuz, 2006）：在與全球資本市場整合度較低的環境中，國內投資人較難輕易尋找跨國替代標的，因此具公信力的強制揭露法規能產生更強大的資訊環境改善與風險溢價壓縮效果。`
+      },
+      uk: {
+        pill: `UNITED KINGDOM｜雙軌接力`,
+        title: `英國：從 FCA「不遵守就解釋」邁向國會「全面強制」，未受監管企業外溢紅利最大`,
+        summary: `英國作為高度全球整合與 ESG 成熟的市場，先於 2020 年底實施交易所層級的柔性規範，再於 2022 年初透過國會立法強制適用於大型上市與私人企業。`,
+        metrics: [
+          { label: `不遵守就解釋階段`, val: `FCA PS20/17（2020/12 核准，Premium 上市）→ 對 CoE 無顯著效果` },
+          { label: `全面強制合規階段`, val: `2022 年 1 月 17 日國會通過（適用特定上市與大型私人企業）` },
+          { label: `受監管企業 CoE`, val: `全面強制實施後顯著下降` },
+          { label: `未受監管企業外溢`, val: `CoE 降幅顯著大於受監管企業（免承擔直接合規成本）` }
+        ],
+        insight: `關鍵啟示：未受監管企業在英國享受了比受監管企業更明顯的 CoE 降幅。原因在於強制揭露拉高了整體市場的透明度基準與投資人預期，促使未受監管企業自願跟進揭露以區隔自身品質，同時又省去了法定強制審計與合規重擔（惟此優勢可能屬暫時性）。`
+      },
+      jp: {
+        pill: `JAPAN｜全球領先採用`,
+        title: `日本：1,488 家機構背書，從 Prime 市場自律擴展至全市場強制揭露`,
+        summary: `日本擁有全球約三分之一的 TCFD 支持機構，透過東京證交所公司治理守則率先引導 Prime 市場，並於 2023 年以內閣府令將強制揭露擴及全部上市板塊。`,
+        metrics: [
+          { label: `不遵守就解釋階段`, val: `TSE 公司治理守則（2021/06 核准，Prime 市場約 1,200–1,700 家）→ 固定效果下 CoE 無顯著變化` },
+          { label: `全面強制合規階段`, val: `內閣府令修訂（2023/01 核准，涵蓋 Prime/Standard/Growth 約 1,900–4,000 家）` },
+          { label: `受監管企業 CoE`, val: `全面強制實施後顯著下降` },
+          { label: `市場背景補充`, val: `配合 2023 年 TSE 要求企業重視資金成本與股價管理政策` }
+        ],
+        insight: `關鍵啟示：實證指出在規制 1 實施前，僅不到 1–5% 的企業達到完整的自願合規（多數僅揭露 1–6 項）。唯有進入政府主導的「全面強制合規」階段，才真正打破資訊落差並一致壓低企業 CoE。`
+      }
+    };
+
+    const qaData = [
+      {
+        q: `Q1｜為何五篇核心實證多「排除金融業」，專注分析非金融企業？`,
+        a: `根據核心文獻 1（第 2.4.1 節）與補充文獻 1、3：金融業（銀行、保險與投資機構）的氣候風險主要屬間接性質，來自放款、承保與投資組合的「投融資排放（Financed Emissions）」，且金融業原本即受極嚴格的審慎監理（如資本適足規範），使 TCFD 的增量獲利效果較難於短期內直接顯現。反觀非金融企業，氣候風險直接衝擊其生產營運、供應鏈中斷與終端需求，因此 TCFD 對營運效率（ROA）、市場信心（ROE / Tobin's Q）與融資成本（CoE / WACC）的因果傳導更直接且可精準衡量。`
+      },
+      {
+        q: `Q2｜為何日本企業揭露 TCFD 後「CoE 下降」，「負債成本 CoD」卻反而上升？`,
+        a: `核心文獻 2（Wang et al., 2024）指出兩項核心解釋：第一，股權投資人與債權人的風險視角不同——揭露更多氣候資訊雖降低資訊不對稱（使股權投資人調降風險溢價），但同時可能向放款機構暴露企業未來減碳設備投資與轉型期的現金流壓力；第二，研究期間（2017–2021）正值日本央行長期實施負利率政策，債券殖利率受到人為壓抑，導致債市難以正常定價企業 ESG 表現。論文亦建議於 2024 年 3 月日本結束負利率升息後重新檢驗債市反應。`
+      },
+      {
+        q: `Q3｜為什麼法規不能只停留在「自願揭露」或「不遵守就解釋（Comply-or-Explain）」？`,
+        a: `補充文獻 2 與核心文獻 2 提供了強力的雙重證據：首先，核心文獻 2 發現僅憑企業內部的減碳承諾（COMMITMENT）無法顯著降低資金成本；其次，補充文獻 2 比較英國與日本經驗證實，由證交所主導、缺乏強制處罰工具的「不遵守就解釋」規範，並無法產生具統計顯著性的 CoE 降幅（日本僅 1–5% 自願完全合規，多數揭露零碎）。唯有由政府立法推動的「全面強制合規（Full Compliance）」搭配補充文獻 1 強調的「定量指標」，才能徹底降低資訊不對稱並創造跨市場的資本成本紅利。`
+      }
+    ];
+
+    // Chart instances
+    let ukProfitChart = null;
+    let jpCocChart = null;
+    let sectorChart = null;
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const cData1 = getToken('--data-1');
+      const cData2 = getToken('--data-2');
+      const cData3 = getToken('--data-3');
+      const cData4 = getToken('--data-4');
+      const cInk = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+      const cGrid = getToken('--outline-variant');
+      const fontLabel = getToken('--font-label');
+
+      Chart.defaults.font.family = fontLabel;
+      Chart.defaults.color = cMuted;
+
+      // Chart 1: UK DiD Profitability
+      const ctxUk = document.getElementById('chart-uk-profit');
+      if (ctxUk) {
+        ukProfitChart = new Chart(ctxUk, {
+          type: 'bar',
+          data: {
+            labels: [
+              `全體樣本 ROA`,
+              `全體樣本 ROE`,
+              `低/中能源密集 ROE`,
+              `高能源密集 ROE`
+            ],
+            datasets: [{
+              label: `TCFD × Treated 迴歸係數`,
+              data: [1.098, 8.090, 6.116, 14.324],
+              backgroundColor: [cData1, cData1, cData3, cData2],
+              borderRadius: 3,
+              barPercentage: 0.56
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    const notes = [
+                      `係數 +1.098 (SE=0.5078)｜營運效率通道`,
+                      `係數 +8.090* (SE=3.1881)｜市場信心通道`,
+                      `係數 +6.116 (p<0.01)｜內部流程優化為主`,
+                      `係數 +14.324* (p<0.05)｜轉型訊號估值重估`
+                    ];
+                    return notes[ctx.dataIndex] || ctx.formattedValue;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: { color: cMuted },
+                title: { display: true, text: `DiD 迴歸係數`, color: cInk }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { weight: '600' } }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 2: Japan CoE / CoD / WACC
+      const ctxJp = document.getElementById('chart-jp-coc');
+      if (ctxJp) {
+        jpCocChart = new Chart(ctxJp, {
+          type: 'bar',
+          data: {
+            labels: [`股權成本 CoE`, `負債成本 CoD`, `加權平均 WACC`],
+            datasets: [{
+              label: `揭露係數`,
+              data: capData.lag.values,
+              backgroundColor: [cData3, cData4, cData1],
+              borderRadius: 3,
+              barPercentage: 0.48
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    const val = ctx.raw;
+                    const sign = val > 0 ? `+` : ``;
+                    return `迴歸係數：${sign}${val.toFixed(2)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: -0.55,
+                max: 0.30,
+                grid: { color: cGrid },
+                ticks: { color: cMuted },
+                title: { display: true, text: `係數估計值（負值表資金成本下降）`, color: cInk }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { weight: '600' } }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 3: Japan Industry TCFD Support Ratio (Table 5, Supp 3)
+      const ctxSec = document.getElementById('chart-sector-tcfd');
+      if (ctxSec) {
+        sectorChart = new Chart(ctxSec, {
+          type: 'bar',
+          data: {
+            labels: [
+              `電力與燃氣業`,
+              `海運業`,
+              `石油與煤炭製品`,
+              `航空運輸業`,
+              `鋼鐵業`,
+              `化學工業`,
+              `全產業平均`,
+              `資訊與通訊業`,
+              `批發貿易業`
+            ],
+            datasets: [{
+              label: `TCFD 支持比例 (%)`,
+              data: [56.5, 23.1, 20.0, 20.0, 8.9, 5.7, 3.2, 0.4, 0.3],
+              backgroundColor: [
+                cData2, cData1, cData1, cData1,
+                cData3, cData3, cInk, cGrid, cGrid
+              ],
+              borderRadius: 3,
+              barPercentage: 0.65
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `支持率：${ctx.raw}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 65,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  callback: function(value) { return value + `%`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { weight: '500' } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Hoisted interactive handlers
+    function filterPapers(category, btnEl) {
+      const cards = document.querySelectorAll('#lit-grid .lit-card');
+      cards.forEach(function(card) {
+        if (category === 'all') {
+          card.classList.remove('is-hidden');
+        } else {
+          const cats = card.getAttribute('data-cats') || '';
+          if (cats.indexOf(category) !== -1) {
+            card.classList.remove('is-hidden');
+          } else {
+            card.classList.add('is-hidden');
+          }
+        }
+      });
+
+      const groupBtns = document.querySelectorAll('[aria-label="依研究構面篩選文獻"] .btn');
+      groupBtns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+    }
+
+    function selectStage(idx, btnEl) {
+      const data = stageData[idx];
+      const panel = document.getElementById('stage-detail-panel');
+      if (panel && data) {
+        panel.innerHTML = `
+          <div class="figure-kicker">${data.badge}</div>
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: var(--space-xs); color: var(--on-surface);">${data.title}</div>
+          <p class="drawer-body" style="color: var(--on-surface);">${data.body}</p>
+        `;
+      }
+      const tabs = document.querySelectorAll('.step-box');
+      tabs.forEach(function(t) {
+        t.classList.remove('is-selected');
+        t.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-selected');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    function setCapHorizon(mode, btnEl) {
+      const d = capData[mode];
+      if (!d) return;
+
+      const subEl = document.getElementById('cap-chart-sub');
+      if (subEl) subEl.textContent = d.sub;
+
+      const interpEl = document.getElementById('cap-interpretation');
+      if (interpEl) {
+        interpEl.innerHTML = d.cards.map(function(c) {
+          return `
+            <li class="pathway-item">
+              <div class="pathway-item-title">
+                <span>${c.title}</span>
+                <span class="tag ${c.tagClass}">${c.tag}</span>
+              </div>
+              <p class="drawer-body">${c.text}</p>
+            </li>
+          `;
+        }).join('');
+      }
+
+      if (jpCocChart) {
+        jpCocChart.data.datasets[0].data = d.values;
+        jpCocChart.update();
+      }
+
+      const btnLag = document.getElementById('btn-lag');
+      const btnCurr = document.getElementById('btn-curr');
+      if (btnLag) btnLag.classList.remove('is-active');
+      if (btnCurr) btnCurr.classList.remove('is-active');
+      if (btnEl) btnEl.classList.add('is-active');
+    }
+
+    function selectCountry(code, btnEl) {
+      const info = countryDetails[code];
+      const card = document.getElementById('country-detail-card');
+      if (card && info) {
+        const metricsHtml = info.metrics.map(function(m) {
+          return `
+            <div class="meta-pair">
+              <dt>${m.label}</dt>
+              <dd>${m.val}</dd>
+            </div>
+          `;
+        }).join('');
+        card.innerHTML = `
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <div class="dossier-left">
+              <span class="dossier-pill">${info.pill}</span>
+            </div>
+          </div>
+          <h3 class="card-heading">${info.title}</h3>
+          <p class="drawer-body" style="color: var(--on-surface); margin-bottom: var(--space-md);">${info.summary}</p>
+          <dl class="lit-meta-grid" style="margin-bottom: var(--space-md);">${metricsHtml}</dl>
+          <div style="background: var(--surface-container); padding: var(--space-md); border-left: 3px solid var(--secondary); border-radius: var(--rounded);">
+            <div class="figure-kicker">跨國比較核心洞察</div>
+            <p class="drawer-body" style="color: var(--on-surface);">${info.insight}</p>
+          </div>
+        `;
+      }
+
+      const btns = document.querySelectorAll('.country-btn');
+      btns.forEach(function(b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    function selectQA(idx, btnEl) {
+      const item = qaData[idx];
+      const panel = document.getElementById('qa-answer-panel');
+      if (panel && item) {
+        panel.innerHTML = `
+          <div class="figure-kicker">實證回應與文獻出處</div>
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: var(--space-sm); color: var(--on-surface);">${item.q}</div>
+          <p class="drawer-body" style="color: var(--on-surface);">${item.a}</p>
+        `;
+      }
+      const btns = document.querySelectorAll('.qa-btn');
+      btns.forEach(function(b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      targets.forEach(function(el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initCharts();
+      selectStage(0, document.querySelector('.step-box'));
+      setCapHorizon('lag', document.getElementById('btn-lag'));
+      selectCountry('nz', document.querySelector('.country-btn'));
+      selectQA(0, document.querySelector('.qa-btn'));
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
